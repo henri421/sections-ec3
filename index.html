@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#f7f7f6" />
+    <link rel="icon" href="./icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icone-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profils en acier — EN 1993-1-1</title>
+    <script type="module" crossorigin src="./assets/rolldown-runtime-WkwZ5CU-.js"></script>
+    <script type="module" crossorigin src="./assets/style-BhGrDuhb.js"></script>
+    <script type="module" crossorigin src="./assets/main-DZEIdt6C.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-Pd-dZnaG.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <nav class="barre" aria-label="suite d'outils">
+      <div class="barre-corps">
+        <span class="barre-nom">Aedificium &middot; Acier</span>
+        <div class="barre-actions">
+          <a class="barre-lien" href="catalogue/">Catalogue des profils</a>
+          <a class="barre-lien" href="https://henri421.github.io/WebAedificium/" target="_blank" rel="noopener">Suite Aedificium &#8599;</a>
+          <a class="barre-langue" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
+        </div>
+      </div>
+    </nav>
+
+    <header>
+      <h1>Profils en acier</h1>
+      <p class="sous-titre">
+        Profils acier selon l'EN 1993-1-1 : propriétés recalculées, classification sous la sollicitation réelle,
+        résistances de section, flambement, déversement et flexion composée (annexe B). Profils en I, tubes,
+        cornières, U, et profils composés 2L, 2U.
+      </p>
+      <p class="avertissement">
+        Valeurs recommandées par défaut ; l'annexe nationale luxembourgeoise peut être choisie dans la saisie (valeurs présumées, à vérifier).
+        Le moment critique M<sub>cr</sub> n'est pas donné par l'EN 1993-1-1:2005 : il est calculé par l'expression de l'ENV 1993-1-1, annexe F, citée comme source.
+      </p>
+    </header>
+
+    <!-- Barre des feuilles de calcul (projets de la suite, aedificium-ui) -->
+    <div class="feuilles" data-role="feuilles"></div>
+
+    <main>
+      <section id="saisie" aria-label="saisie">
+        <form id="formulaire" autocomplete="off">
+          <fieldset>
+            <legend>Annexe nationale et coefficients</legend>
+            <p class="avertissement" data-role="bandeau-annexe" hidden></p>
+            <label><span data-aide="annexe">Annexe nationale</span><select data-champ="annexe"></select></label>
+            <label><span data-aide="coef_gamma_M0">&gamma;<sub>M0</sub>, section (clause 6.1(1))</span><input type="text" inputmode="decimal" data-champ="coef_gamma_M0" /></label>
+            <label><span data-aide="coef_gamma_M1">&gamma;<sub>M1</sub>, flambement et déversement (clause 6.1(1))</span><input type="text" inputmode="decimal" data-champ="coef_gamma_M1" /></label>
+            <label><span data-aide="coef_eta">&eta;, aire de cisaillement (EN 1993-1-5, clause 5.1(2))</span><input type="text" inputmode="decimal" data-champ="coef_eta" /></label>
+            <label><span data-aide="coef_lambda_LT0">&lambda;<sub>LT,0</sub>, plateau du déversement (clause 6.3.2.3(1))</span><input type="text" inputmode="decimal" data-champ="coef_lambda_LT0" /></label>
+            <label><span data-aide="coef_beta_LT">&beta;, déversement (clause 6.3.2.3(1))</span><input type="text" inputmode="decimal" data-champ="coef_beta_LT" /></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Profil</legend>
+            <label><span data-aide="source">Section</span>
+              <select data-champ="source">
+                <option value="catalogue">profil laminé du catalogue</option>
+                <option value="I-soude">I soudé (PRS)</option>
+                <option value="tube-rectangulaire">tube rectangulaire</option>
+                <option value="tube-circulaire">tube circulaire</option>
+                <option value="L">cornière (L)</option>
+                <option value="U">profil en U (UPE, UPN)</option>
+                <option value="2L">deux cornières dos à dos (2L)</option>
+                <option value="2U">deux U dos à dos (2U)</option>
+              </select>
+            </label>
+            <div class="groupe" data-groupe="corniere">
+              <label><span data-aide="nom_corniere">Cornière</span><select data-champ="nom_corniere"></select></label>
+            </div>
+            <div class="groupe" data-groupe="u">
+              <label><span data-aide="nom_u">Profil en U</span><select data-champ="nom_u"></select></label>
+            </div>
+            <div class="groupe" data-groupe="accolee">
+              <label><span data-aide="accolee">Aile accolée au gousset</span>
+                <select data-champ="accolee">
+                  <option value="h">grande aile h</option>
+                  <option value="b">petite aile b</option>
+                </select>
+              </label>
+            </div>
+            <div class="groupe" data-groupe="compose">
+              <label><span data-aide="ecartement">Gousset entre profils (mm)</span><input type="text" inputmode="decimal" data-champ="ecartement" /></label>
+              <label><span data-aide="espacement">Espacement des liaisons (mm)</span><input type="text" inputmode="decimal" data-champ="espacement" /></label>
+            </div>
+            <div class="groupe" data-groupe="catalogue">
+              <label><span data-aide="nom_catalogue">Profil</span>
+                <select data-champ="nom_catalogue"></select>
+              </label>
+            </div>
+            <div class="groupe" data-groupe="hb">
+              <label><span data-aide="h">h (mm)</span><input type="text" inputmode="decimal" data-champ="h" /></label>
+              <label><span data-aide="b">b (mm)</span><input type="text" inputmode="decimal" data-champ="b" /></label>
+            </div>
+            <div class="groupe" data-groupe="soude">
+              <label><span data-aide="tw">t<sub>w</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="tw" /></label>
+              <label><span data-aide="tf">t<sub>f</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="tf" /></label>
+              <label><span data-aide="a">gorge des cordons à (mm)</span><input type="text" inputmode="decimal" data-champ="a" /></label>
+            </div>
+            <div class="groupe" data-groupe="chs">
+              <label><span data-aide="d">d (mm)</span><input type="text" inputmode="decimal" data-champ="d" /></label>
+            </div>
+            <div class="groupe" data-groupe="tube">
+              <label><span data-aide="t">t (mm)</span><input type="text" inputmode="decimal" data-champ="t" /></label>
+              <label><span data-aide="finition">Finition</span>
+                <select data-champ="finition">
+                  <option value="chaud">finie à chaud (EN 10210)</option>
+                  <option value="froid">formée à froid (EN 10219)</option>
+                </select>
+              </label>
+            </div>
+            <label><span data-aide="nuance">Nuance</span>
+              <select data-champ="nuance">
+                <option value="S235">S235</option><option value="S275">S275</option><option value="S355">S355</option><option value="S420">S420</option><option value="S460">S460</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Sollicitations de calcul</legend>
+            <label><span data-aide="n">N<sub>Ed</sub>, compression + (kN)</span><input type="text" inputmode="decimal" data-champ="n" /></label>
+            <label><span data-aide="my">M<sub>y,Ed</sub> (kN.m)</span><input type="text" inputmode="decimal" data-champ="my" /></label>
+            <label><span data-aide="mz">M<sub>z,Ed</sub> (kN.m)</span><input type="text" inputmode="decimal" data-champ="mz" /></label>
+            <label><span data-aide="vz">V<sub>z,Ed</sub> (kN)</span><input type="text" inputmode="decimal" data-champ="vz" /></label>
+            <label><span data-aide="vy">V<sub>y,Ed</sub> (kN)</span><input type="text" inputmode="decimal" data-champ="vy" /></label>
+            <label><span data-aide="diagramme_y">Diagramme de M<sub>y</sub> (C<sub>my</sub>)</span>
+              <select data-champ="diagramme_y">
+                <option value="lineaire">linéaire (moments d'extrémité)</option>
+                <option value="repartie">charge répartie, appuis simples</option>
+                <option value="concentree-milieu">charge concentrée à mi-portée</option>
+                <option value="mixte-repartie">mixte : moments d'extrémité + charge répartie</option>
+                <option value="mixte-concentree">mixte : moments d'extrémité + charge concentrée</option>
+              </select>
+            </label>
+            <div class="groupe" data-groupe="lineaire-y">
+              <label><span data-aide="psi_y">&psi;<sub>y</sub>, rapport des moments d'extrémité</span><input type="text" inputmode="decimal" data-champ="psi_y" /></label>
+            </div>
+            <div class="groupe" data-groupe="mixte-y">
+              <label><span data-aide="mh_y">M<sub>h</sub>, plus grand moment d'extrémité (kN.m)</span><input type="text" inputmode="decimal" data-champ="mh_y" /></label>
+              <label><span data-aide="ms_y">M<sub>s</sub>, moment en travée du diagramme total (kN.m)</span><input type="text" inputmode="decimal" data-champ="ms_y" /></label>
+            </div>
+            <label><span data-aide="diagramme_z">Diagramme de M<sub>z</sub> (C<sub>mz</sub>)</span>
+              <select data-champ="diagramme_z">
+                <option value="lineaire">linéaire (moments d'extrémité)</option>
+                <option value="repartie">charge répartie, appuis simples</option>
+                <option value="concentree-milieu">charge concentrée à mi-portée</option>
+                <option value="mixte-repartie">mixte : moments d'extrémité + charge répartie</option>
+                <option value="mixte-concentree">mixte : moments d'extrémité + charge concentrée</option>
+              </select>
+            </label>
+            <div class="groupe" data-groupe="lineaire-z">
+              <label><span data-aide="psi_z">&psi;<sub>z</sub>, rapport des moments d'extrémité</span><input type="text" inputmode="decimal" data-champ="psi_z" /></label>
+            </div>
+            <div class="groupe" data-groupe="mixte-z">
+              <label><span data-aide="mh_z">M<sub>h</sub>, plus grand moment d'extrémité (kN.m)</span><input type="text" inputmode="decimal" data-champ="mh_z" /></label>
+              <label><span data-aide="ms_z">M<sub>s</sub>, moment en travée du diagramme total (kN.m)</span><input type="text" inputmode="decimal" data-champ="ms_z" /></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Élément</legend>
+            <label><span data-aide="lcry">L<sub>cr,y</sub> (m)</span><input type="text" inputmode="decimal" data-champ="lcry" /></label>
+            <label><span data-aide="lcrz">L<sub>cr,z</sub> (m)</span><input type="text" inputmode="decimal" data-champ="lcrz" /></label>
+            <div class="groupe" data-groupe="lcrv">
+              <label><span data-aide="lcrv">L<sub>cr,v</sub>, axe faible de la cornière (m)</span><input type="text" inputmode="decimal" data-champ="lcrv" /></label>
+            </div>
+            <div class="groupe" data-groupe="nonsym">
+              <label><span data-aide="lt">L<sub>T</sub>, flambement par torsion (m)</span><input type="text" inputmode="decimal" data-champ="lt" /></label>
+            </div>
+            <div class="groupe" data-groupe="treillis">
+              <label class="case"><input type="checkbox" data-champ="treillis" /><span data-aide="treillis">cornière de treillis, au moins deux boulons (annexe BB.1.2)</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Déversement</legend>
+            <label><span data-aide="diagramme">Cas de chargement entre maintiens latéraux</span>
+              <select data-champ="diagramme">
+                <option value="lineaire">linéaire (moments d'extrémité)</option>
+                <option value="repartie">charge répartie</option>
+                <option value="concentree-milieu">charge concentrée (mi-portée, ou bout de console)</option>
+              </select>
+            </label>
+            <div class="groupe" data-groupe="lineaire">
+              <label><span data-aide="psi_lt">&psi; du déversement</span><input type="text" inputmode="decimal" data-champ="psi_lt" /></label>
+            </div>
+            <div class="groupe" data-groupe="charge">
+              <label><span data-aide="point">Point d'application</span>
+                <select data-champ="point">
+                  <option value="centre">centre de cisaillement</option>
+                  <option value="semelle-superieure">semelle supérieure (déstabilisant)</option>
+                  <option value="semelle-inferieure">semelle inférieure</option>
+                </select>
+              </label>
+            </div>
+            <div class="groupe" data-groupe="charge">
+              <label><span data-aide="appuis_plan">Appuis dans le plan (diagramme du moment)</span>
+                <select data-champ="appuis_plan">
+                  <option value="isostatique">appuis simples</option>
+                  <option value="encastre-encastre">encastrée aux deux extrémités</option>
+                  <option value="encastre-appuye">encastrée à gauche, appuyée à droite</option>
+                  <option value="console">console encastrée à gauche (charge concentrée au bout libre)</option>
+                </select>
+              </label>
+            </div>
+            <p class="note">Conditions des extrémités entre maintiens (appui à fourche si rien n'est coché ; console : encastrement complet imposé)</p>
+            <label class="case"><input type="checkbox" data-champ="rot_g" /><span data-aide="rot_g">gauche : rotation latérale bloquée (k)</span></label>
+            <label class="case"><input type="checkbox" data-champ="gau_g" /><span data-aide="gau_g">gauche : gauchissement empêché (k<sub>w</sub>)</span></label>
+            <label class="case"><input type="checkbox" data-champ="rot_d" /><span data-aide="rot_d">droite : rotation latérale bloquée (k)</span></label>
+            <label class="case"><input type="checkbox" data-champ="gau_d" /><span data-aide="gau_d">droite : gauchissement empêché (k<sub>w</sub>)</span></label>
+            <label><span data-aide="llt">Longueur entre maintiens latéraux (m)</span><input type="text" inputmode="decimal" data-champ="llt" /></label>
+            <label class="case"><input type="checkbox" data-champ="empeche" /><span data-aide="empeche">membrure comprimée maintenue en continu</span></label>
+            <label><span data-aide="mcr">M<sub>cr</sub> saisi (kN.m), facultatif</span><input type="text" inputmode="decimal" data-champ="mcr" placeholder="calculé" /></label>
+          </fieldset>
+          <p data-role="erreur-saisie" class="erreur" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <div class="colonne">
+        <section id="resultat" aria-label="resultat">
+          <h2>Résultat</h2>
+          <p data-role="erreur" class="erreur" role="alert" hidden></p>
+          <div data-role="mcr"></div>
+          <div data-role="verdict"></div>
+          <div data-role="verifications"></div>
+        </section>
+        <section id="profil" aria-label="profil">
+          <h2>Profil, propriétés et classe</h2>
+          <div class="deux">
+            <div data-role="dessin"></div>
+            <div data-role="proprietes"></div>
+          </div>
+          <div data-role="classification"></div>
+        </section>
+        <section id="instabilites" aria-label="instabilites">
+          <h2>Instabilités (§6.3)</h2>
+          <div data-role="instabilites"></div>
+        </section>
+        <section id="sorties" aria-label="sorties">
+          <h2>Sorties</h2>
+          <label><span>Projet</span><input type="text" data-role="projet" /></label>
+          <label><span>Élément</span><input type="text" data-role="element" placeholder="vide = profil et nuance" /></label>
+          <div class="boutons">
+            <button type="button" data-action="exporter-dessin">Profil (SVG)</button>
+            <button type="button" data-action="exporter-excel">Classeur (Excel)</button>
+            <button type="button" data-action="exporter-resultats">Résultats (CSV)</button>
+            <button type="button" data-action="exporter-note-pdf">Note de calcul (PDF)</button>
+            <button type="button" data-action="exporter-note">Note de calcul (HTML)</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        Hors périmètre : classe 4 des profils en I et des tubes (EN 1993-1-5 §4) ; annexe A du §6.3.3 ; torsion
+        (charge hors du centre de cisaillement) ; déversement des cornières sans M<sub>cr</sub> saisi ; barres à membrures
+        écartées (§6.4) ; voilement par cisaillement au-delà du critère du §6.2.6(6) ; assemblages et section nette
+        (voir assemblages-ec3).
+      </p>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,80 @@
+Copyright (c) 2026 henri421
+Tous droits réservés. / All rights reserved.
+
+FRANÇAIS
+
+Ce logiciel fait partie de la suite Aedificium. Son code source est publié pour
+que chacun puisse vérifier les méthodes de calcul employées. Cette publication
+ne vaut pas cession de droits.
+
+Sont autorisés, sans démarche particulière, et seulement à titre non
+professionnel :
+  - consulter et étudier le code source ;
+  - utiliser les outils, en ligne ou sur une copie locale, pour son usage
+    personnel ;
+  - les utiliser pour l'enseignement et l'étude, dans un établissement
+    d'enseignement ou de formation : cours, exercices, travaux et projets
+    d'étudiants, mémoires et travaux de fin d'études ;
+  - conserver une copie privée à des fins de sauvegarde.
+
+Sauf autorisation écrite préalable de l'auteur, il est interdit :
+  - d'utiliser les outils dans un cadre professionnel, notamment pour établir
+    des notes de calcul, études ou dossiers de projets réels, qu'ils soient
+    rémunérés ou non, pour soi-même, un employeur ou un client ;
+  - de reproduire, distribuer, modifier, traduire, publier, concéder en
+    sous-licence ou exploiter commercialement tout ou partie de ce logiciel,
+    ou d'en créer des œuvres dérivées, y compris pour l'héberger ou le
+    proposer comme service.
+
+L'auteur peut être contacté par son compte GitHub henri421.
+
+Les versions de ce logiciel publiées avant le 6 décembre 2026 sous licence MIT
+restent régies par cette licence. La présente licence s'applique à toute
+version publiée à partir de cette date.
+
+LE LOGICIEL EST FOURNI « EN L'ÉTAT », SANS GARANTIE D'AUCUNE SORTE, EXPRESSE
+OU IMPLICITE, NOTAMMENT DE QUALITÉ MARCHANDE, D'ADÉQUATION À UN USAGE
+PARTICULIER OU D'ABSENCE DE CONTREFAÇON. L'AUTEUR NE POURRA ÊTRE TENU
+RESPONSABLE D'AUCUNE RÉCLAMATION, DOMMAGE OU AUTRE RESPONSABILITÉ, QUELLE
+QU'EN SOIT LA CAUSE, LIÉS AU LOGICIEL OU À SON UTILISATION. Les outils
+constatent et ne prescrivent pas : leurs résultats ne dispensent pas de la
+vérification par un ingénieur qualifié, qui en garde l'entière responsabilité.
+
+ENGLISH
+
+This software is part of the Aedificium suite. Its source code is published so
+that anyone can check the calculation methods it uses. Publication does not
+grant any licence.
+
+The following are permitted, with no formality required, and only for
+non-professional purposes:
+  - reading and studying the source code;
+  - using the tools, online or from a local copy, for one's own personal use;
+  - using them for teaching and study in an educational or training
+    institution: lectures, exercises, student assignments and projects,
+    theses and final-year projects;
+  - keeping a private copy for backup purposes.
+
+Except with the prior written permission of the author, you may not:
+  - use the tools in a professional context, in particular to produce
+    calculation notes, designs or documents for real projects, whether paid
+    or not, for yourself, an employer or a client;
+  - reproduce, distribute, modify, translate, publish, sublicense or
+    commercially exploit this software in whole or in part, or create
+    derivative works from it, including hosting it or offering it as a
+    service.
+
+The author can be contacted through the GitHub account henri421.
+
+Versions of this software published before 6 December 2026 under the MIT
+licence remain governed by that licence. This licence applies to every version
+published from that date onwards.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. The tools
+report and do not prescribe: their results do not replace checking by a
+qualified engineer, who remains fully responsible for them.
